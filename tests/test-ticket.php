@@ -18,10 +18,12 @@ $ticket2 = new Ticket(
     'ouvert'
 );
 
-echo "Ticket 1 : " . $ticket1->title . "\n";
-echo "Ticket 2 : " . $ticket2->title . "\n";
+echo "Ticket 1 : " . $ticket1->getTitle() . "\n";
+echo "Ticket 2 : " . $ticket2->getTitle() . "\n";
 
-$ticket1->title = 'Titre modifié';
+// Indépendance des objets
+$ticket1->changeTitle('Titre modifié');
 
-echo "Ticket 1 : " . $ticket1->title . "\n";
-echo "Ticket 2 : " . $ticket2->title . "\n";
+echo "Après modification du ticket 1 :\n";
+echo "Ticket 1 : " . $ticket1->getTitle() . "\n";
+echo "Ticket 2 : " . $ticket2->getTitle() . "\n";

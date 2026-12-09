@@ -1,6 +1,6 @@
 <?php
 
-class Ticket
+class Ticket implements NotifiableInterface
 {
     private int $id;
     private string $title;
@@ -147,5 +147,9 @@ class Ticket
     public function close(): void
     {
         $this->changeStatus('ferme');
+    }
+        public function getNotificationMessage(): string
+    {
+        return 'Le ticket #' . $this->id . ' "' . $this->title . '" est actuellement ' . $this->status . '.';
     }
 }

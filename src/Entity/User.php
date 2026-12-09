@@ -1,6 +1,6 @@
 <?php
 
-class User
+abstract class User
 {
     private int $id;
     private string $name;
@@ -28,6 +28,11 @@ class User
         return $this->email;
     }
 
+    public function getDisplayName(): string
+    {
+        return $this->name . ' (' . $this->getRole() . ')';
+    }
+
     public function changeEmail(string $newEmail): void
     {
         if (filter_var($newEmail, FILTER_VALIDATE_EMAIL) === false) {
@@ -36,4 +41,6 @@ class User
 
         $this->email = $newEmail;
     }
+
+    abstract public function getRole(): string;
 }

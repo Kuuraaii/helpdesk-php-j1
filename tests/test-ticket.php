@@ -2,7 +2,7 @@
 
 require_once __DIR__ . '/../src/bootstrap.php';
 
-$user = new User(1, 'Alice Martin', 'alice@example.com');
+$user = new Client(1, 'Alice Martin', 'alice@example.com');
 
 $ticket1 = new Ticket(
     1,

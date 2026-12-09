@@ -8,7 +8,7 @@ class Ticket
     private string $priority;
     private string $status;
     private User $creator;
-    private ?User $assignedTechnician = null;
+    private ?Technician $assignedTechnician = null;
     private array $comments = [];
 
     private const ALLOWED_PRIORITIES = ['basse', 'normale', 'haute', 'critique'];
@@ -65,12 +65,12 @@ class Ticket
 
     // ---------- Affectation ----------
 
-    public function assignTo(User $technician): void
+    public function assignTo(Technician $technician): void
     {
         $this->assignedTechnician = $technician;
     }
 
-    public function getAssignedTechnician(): ?User
+    public function getAssignedTechnician(): ?Technician
     {
         return $this->assignedTechnician;
     }

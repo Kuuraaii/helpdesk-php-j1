@@ -3,8 +3,8 @@
 require_once __DIR__ . '/../src/bootstrap.php';
 require_once __DIR__ . '/helpers.php';
 
-$user = new User(1, 'Alice Martin', 'alice@example.com');
-$technician = new User(2, 'Karim Dupont', 'karim@example.com');
+$user = new Client(1, 'Alice Martin', 'alice@example.com');
+$technician = new Technician(2, 'Karim Dupont', 'karim@example.com', 'Réseau');
 $ticket = new Ticket(12, 'Connexion impossible', 'Description', 'haute', 'ouvert', $user);
 
 check($ticket->getCreator() === $user, 'Le créateur est bien l\'utilisateur attendu');

@@ -4,7 +4,7 @@ require_once __DIR__ . '/src/bootstrap.php';
 
 echo "=== HELPDESK : scénario de démonstration ===\n\n";
 
-$alice = new User(1, 'Alice Martin', 'alice@example.com');
+$alice = new Client(1, 'Alice Martin', 'alice@example.com');
 
 // 1. Création de trois tickets
 $ticket1 = new Ticket(1, 'Ordinateur ne démarre plus', 'Le PC reste sur un écran noir.', 'haute', 'ouvert', $alice);

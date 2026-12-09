@@ -1,13 +1,15 @@
 <?php
 
-require_once __DIR__ . '/src/Ticket.php';
+require_once __DIR__ . '/src/bootstrap.php';
 
 echo "=== HELPDESK : scénario de démonstration ===\n\n";
 
+$alice = new User(1, 'Alice Martin', 'alice@example.com');
+
 // 1. Création de trois tickets
-$ticket1 = new Ticket(1, 'Ordinateur ne démarre plus', 'Le PC reste sur un écran noir.', 'haute', 'ouvert');
-$ticket2 = new Ticket(2, 'Problème de connexion Wi-Fi', 'Le Wi-Fi se coupe toutes les 10 minutes.', 'normale', 'ouvert');
-$ticket3 = new Ticket(3, 'Accès à la messagerie impossible', 'Le mot de passe est refusé.', 'critique', 'ouvert');
+$ticket1 = new Ticket(1, 'Ordinateur ne démarre plus', 'Le PC reste sur un écran noir.', 'haute', 'ouvert', $alice);
+$ticket2 = new Ticket(2, 'Problème de connexion Wi-Fi', 'Le Wi-Fi se coupe toutes les 10 minutes.', 'normale', 'ouvert', $alice);
+$ticket3 = new Ticket(3, 'Accès à la messagerie impossible', 'Le mot de passe est refusé.', 'critique', 'ouvert', $alice);
 
 // 2. Affichage initial
 echo "=== ÉTAT INITIAL ===\n";

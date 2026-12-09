@@ -7,6 +7,9 @@ class Ticket
     private string $description;
     private string $priority;
     private string $status;
+    private User $creator;
+    private ?User $assignedTechnician = null;
+    private array $comments = [];
 
     private const ALLOWED_PRIORITIES = ['basse', 'normale', 'haute', 'critique'];
     private const ALLOWED_STATUSES = ['ouvert', 'en_cours', 'ferme'];
@@ -16,18 +19,19 @@ class Ticket
         string $title,
         string $description,
         string $priority,
-        string $status
+        string $status,
+        User $creator
     ) {
         $this->id = $id;
         $this->description = $description;
+        $this->creator = $creator;
 
-        // On réutilise les méthodes de contrôle dès la création
         $this->changeTitle($title);
         $this->changePriority($priority);
         $this->changeStatus($status);
     }
 
-    // ---------- Lecture (getters) ----------
+    // ---------- Lecture ----------
 
     public function getId(): int
     {
@@ -54,6 +58,40 @@ class Ticket
         return $this->status;
     }
 
+    public function getCreator(): User
+    {
+        return $this->creator;
+    }
+
+    // ---------- Affectation ----------
+
+    public function assignTo(User $technician): void
+    {
+        $this->assignedTechnician = $technician;
+    }
+
+    public function getAssignedTechnician(): ?User
+    {
+        return $this->assignedTechnician;
+    }
+
+    public function unassign(): void
+    {
+        $this->assignedTechnician = null;
+    }
+
+    // ---------- Commentaires ----------
+
+    public function addComment(Comment $comment): void
+    {
+        $this->comments[] = $comment;
+    }
+
+    public function getComments(): array
+    {
+        return $this->comments;
+    }
+
     // ---------- Actions métier ----------
 
     public function display(): void
@@ -63,6 +101,19 @@ class Ticket
         echo "Description : " . $this->description . "\n";
         echo "Priorité    : " . $this->priority . "\n";
         echo "État        : " . $this->status . "\n";
+        echo "Créateur    : " . $this->creator->getName() . "\n";
+
+        if ($this->assignedTechnician === null) {
+            echo "Technicien  : non affecté\n";
+        } else {
+            echo "Technicien  : " . $this->assignedTechnician->getName() . "\n";
+        }
+
+        echo "Commentaires (" . count($this->comments) . ") :\n";
+        foreach ($this->comments as $comment) {
+            echo "  - " . $comment->getAuthor()->getName() . " : " . $comment->getContent() . "\n";
+        }
+
         echo "\n";
     }
 

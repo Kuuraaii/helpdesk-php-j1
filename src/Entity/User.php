@@ -1,17 +1,15 @@
 <?php
 
-class Utilisateur
+class User
 {
     private int $id;
-    private string $lastName;
-    private string $firstName;
+    private string $name;
     private string $email;
 
-    public function __construct(int $id, string $lastName, string $firstName, string $email)
+    public function __construct(int $id, string $name, string $email)
     {
         $this->id = $id;
-        $this->lastName = $lastName;
-        $this->firstName = $firstName;
+        $this->name = $name;
         $this->changeEmail($email);
     }
 
@@ -20,14 +18,9 @@ class Utilisateur
         return $this->id;
     }
 
-    public function getLastName(): string
+    public function getName(): string
     {
-        return $this->lastName;
-    }
-
-    public function getFirstName(): string
-    {
-        return $this->firstName;
+        return $this->name;
     }
 
     public function getEmail(): string
@@ -42,11 +35,5 @@ class Utilisateur
         }
 
         $this->email = $newEmail;
-    }
-
-    public function display(): void
-    {
-        echo "Utilisateur #" . $this->id . " : " . $this->firstName . " " . $this->lastName
-            . " (" . $this->email . ")\n";
     }
 }

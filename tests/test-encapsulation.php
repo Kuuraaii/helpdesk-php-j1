@@ -1,8 +1,10 @@
 <?php
 
-require_once __DIR__ . '/../src/Ticket.php';
+require_once __DIR__ . '/../src/bootstrap.php';
 
-$ticket = new Ticket(1, 'Panne réseau', 'Plus de Wi-Fi au 3e étage.', 'normale', 'ouvert');
+$user = new User(1, 'Alice Martin', 'alice@example.com');
+
+$ticket = new Ticket(1, 'Panne réseau', 'Plus de Wi-Fi au 3e étage.', 'normale', 'ouvert', $user);
 
 // Test 1 : lire le titre
 echo "Titre : " . $ticket->getTitle() . "\n";

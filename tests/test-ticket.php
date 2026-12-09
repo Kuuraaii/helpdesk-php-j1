@@ -1,13 +1,16 @@
 <?php
 
-require_once __DIR__ . '/../src/Ticket.php';
+require_once __DIR__ . '/../src/bootstrap.php';
+
+$user = new User(1, 'Alice Martin', 'alice@example.com');
 
 $ticket1 = new Ticket(
     1,
     'Ordinateur ne démarre plus',
     'Le PC reste sur un écran noir au démarrage.',
     'haute',
-    'ouvert'
+    'ouvert',
+    $user
 );
 
 $ticket2 = new Ticket(
@@ -15,7 +18,8 @@ $ticket2 = new Ticket(
     'Impossible d\'accéder à la messagerie',
     'Le mot de passe est refusé depuis ce matin.',
     'normale',
-    'ouvert'
+    'ouvert',
+    $user
 );
 
 echo "Ticket 1 : " . $ticket1->getTitle() . "\n";
